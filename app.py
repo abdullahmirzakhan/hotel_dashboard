@@ -24,7 +24,11 @@ if data.empty:
     st.warning("No bookings match these filters. Widen a range or press Reset all filters.")
     st.stop()
 
-k = st.columns(5)
+st.markdown("""<style>
+[data-testid="stMetricValue"] {font-size: 1.6rem;}
+[data-testid="stMetricLabel"] * {white-space: normal; overflow: visible;}
+</style>""", unsafe_allow_html=True)
+k = st.columns(3) + st.columns(2)  # two rows, so each card has enough room
 k[0].metric("Bookings", f"{len(data):,}", border=True)
 k[1].metric("Cancellation rate", f"{data['is_canceled'].mean():.1%}", border=True)
 k[2].metric("Average daily rate", f"€{data['adr'].mean():.2f}", border=True)
